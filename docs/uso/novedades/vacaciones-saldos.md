@@ -15,6 +15,13 @@ La pantalla muestra, por persona y año:
 - los días liquidados,
 - el saldo.
 
+## Ver el saldo de una persona desde su ficha
+
+En la ficha de la persona, el botón **Vacaciones LCT** muestra los días que le quedan, sumando todos los años.
+La pestaña **Vacaciones LCT** los muestra por año, del más nuevo al más viejo; un año agotado aparece con saldo
+0. Si la persona no tiene vacaciones asignadas, la pestaña lo dice. El botón abre esta misma pantalla, filtrada
+por la persona.
+
 ## Cargar los días liquidados
 
 Los días liquidados se cargan a mano en esta misma pantalla.
