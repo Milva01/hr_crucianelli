@@ -1,6 +1,6 @@
 {
     "name": "Gestión de Personas Crucianelli",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Human Resources/Employees",
     "summary": "Padrón de personal del grupo: legajo y CUIL únicos por empresa",
     "author": "Franco Funes",
@@ -19,6 +19,7 @@
         "views/hr_employee_departure_views.xml",
         "views/hr_turnover_report_views.xml",
         "views/hr_employee_job_assignment_views.xml",
+        "views/hr_job_views.xml",
         "views/res_users_views.xml",
     ],
     "application": False,

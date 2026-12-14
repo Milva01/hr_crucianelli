@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- El catálogo estándar de puestos está en Configuración › Reclutamiento, que solo ve el administrador de
+         Empleados. RR. HH. lo abre desde Empleados, con el sector y la empresa a la vista. -->
+    <record id="hr_job_view_list" model="ir.ui.view">
+        <field name="name">hr.job.list.crucianelli</field>
+        <field name="model">hr.job</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="company_id" groups="base.group_multi_company" placeholder="Grupo"/>
+                <field name="no_of_employee" string="Personas" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_job_action" model="ir.actions.act_window">
+        <field name="name">Puestos</field>
+        <field name="res_model">hr.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('hr_job_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('hr.view_hr_job_form')})]"/>
+        <field name="search_view_id" ref="hr.view_job_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crear un puesto</p>
+            <p>Un puesto sin empresa es del grupo: lo pueden ocupar personas de cualquier empresa.</p>
+        </field>
+    </record>
+
+    <menuitem id="hr_job_menu"
+              action="hr_job_action"
+              parent="hr.menu_hr_root"
+              groups="hr.group_hr_user"
+              sequence="4"/>
+</odoo>

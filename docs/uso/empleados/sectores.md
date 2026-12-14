@@ -21,6 +21,12 @@ Los sectores se administran en **Empleados ‣ Departamentos**. Un sector puede 
 
 Un sector nuevo nace sin empresa: es del grupo. Con los puestos pasa lo mismo.
 
+## Puestos
+
+Los puestos se ven y se crean en **Empleados ‣ Puestos**. La lista muestra el sector de cada puesto y su
+empresa; si la empresa está vacía, el puesto es del grupo. Desde la ficha de una persona, el campo **Puesto**
+abre la ficha del puesto.
+
 :::{seealso}
 [Dar acceso a un responsable de sector](../../administracion/responsables-sector.md): quién ve la gente de
 cada sector.
