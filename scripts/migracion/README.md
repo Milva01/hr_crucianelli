@@ -116,4 +116,10 @@ los perfiles de la app, se carga con un puesto archivado "Puesto que ya no está
 historia; RR. HH. le puede poner el nombre real.
 
 Las novedades en horas no tienen horario en la app: se cargan desde las 8:00 y lo aclara la descripción.
+Todos los perfiles de la app se cargan como puestos, también los que hoy no ocupa nadie. Con el módulo de la fase 5
+(`hr_crucianelli_skills`) instalado, cada puesto recibe además su perfil: código, área, misión, descripción,
+características, aspectos ergonómicos, responsabilidades, tareas y requisitos. Si el puesto ya tiene perfil en Odoo
+no se pisa. Del perfil no se cargan todavía las competencias requeridas (paso 7 de la fase 5), a quién reporta el
+puesto (organigramas, fase 6) ni los ocupantes externos.
+
 Usuarios, capacitaciones, polivalencia, evaluaciones, organigramas y adjuntos no se migran todavía.

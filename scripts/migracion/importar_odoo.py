@@ -374,6 +374,74 @@ class Importer:
             self.counts["puestos"]["creados archivados (ya no están en la app)"] += 1
         return job
 
+    def import_profiles(self):
+        """Todos los perfiles como puestos, también los que nadie ocupa hoy. Con `hr_crucianelli_skills`
+        instalado (fase 5), además su perfil: misión, características, responsabilidades, tareas y requisitos."""
+        self.each("perfiles", self.load("perfiles"), self._profile)
+
+    def _profile(self, doc):
+        existed = self.find("perfiles", doc["_id"])
+        job = self.job(doc["_id"])
+        if "mission" not in job._fields:
+            return "ya estaban" if existed else "creados"
+        if job.code or job.mission or job.description or job.duty_ids or job.requirement_ids:
+            # No se pisa lo que RR. HH. ya cargó o corrigió en Odoo
+            return "perfil ya estaba"
+        job.write(self._profile_vals(doc))
+        return "perfil cargado"
+
+    def _profile_vals(self, doc):
+        """Campos del perfil. Las competencias requeridas (paso 7), a quién reporta (fase 6) y los ocupantes
+        externos (nombres de personas) no se cargan acá."""
+        from odoo.tools import plaintext2html  # noqa: PLC0415
+
+        def text(value):
+            if isinstance(value, dict):
+                value = value.get("descripcion") or value.get("texto") or value.get("nombre") or ""
+            return str(value or "").strip()
+
+        def requirement(category, item, name_keys, level_key=None, duration_key=None):
+            item = item if isinstance(item, dict) else {"descripcion": item}
+            name = next((text(item.get(key)) for key in name_keys if text(item.get(key))), "")
+            level = text(item.get(level_key)) if level_key else ""
+            if not name and not level:
+                return None
+            return (0, 0, {
+                "category": category, "name": name or level, "level": level,
+                "requirement": "desirable" if str(item.get("tipo") or "").lower() == "deseable" else "mandatory",
+                "duration": text(item.get(duration_key)) if duration_key else "",
+            })
+
+        features = doc.get("caracteristicas") or {}
+        ergonomics = doc.get("aspectosErgonomicos") or {}
+        duties = [(0, 0, {"kind": "responsibility", "name": text(item)})
+                  for item in doc.get("responsabilidades") or [] if text(item)]
+        duties += [(0, 0, {"kind": "task", "name": text(item)}) for item in doc.get("tareasPrincipales") or [] if text(item)]
+        requirements = [requirement("education", item, ("orientacion",), "nivel")
+                        for item in doc.get("formacionAcademica") or []]
+        requirements += [requirement("experience", item, ("descripcion",), duration_key="duracion")
+                         for item in doc.get("experienciaPrevia") or []]
+        requirements += [requirement("knowledge", item, ("descripcion",), "nivel")
+                         for item in doc.get("formacionConocimientos") or []]
+        description = text(doc.get("descripcion"))
+        return {
+            "code": text(doc.get("codigo")) or False,
+            "area": text(doc.get("area")) or False,
+            "mission": text(doc.get("mision")) or False,
+            "description": plaintext2html(description) if description else False,
+            "dedication": text(features.get("dedicacion")) or False,
+            "shifts": text(features.get("turnos")) or False,
+            "travel": text(features.get("viajes")) or False,
+            "staff_in_charge": text(features.get("personalACargo")) or False,
+            "physical_load": text(ergonomics.get("cargaFisica")) or False,
+            "cognitive_load": text(ergonomics.get("cargaCognitiva")) or False,
+            "emotional_load": text(ergonomics.get("cargaEmocional")) or False,
+            "external_coverage": bool(doc.get("coberturaExterna")),
+            "other_requirements": text(doc.get("requisitosAcademicos")) or False,
+            "duty_ids": duties,
+            "requirement_ids": [line for line in requirements if line],
+        }
+
     def import_leaves(self):
         docs = self.load("novedades")
         codes = self.config.get("tipos_novedad", {})
@@ -536,6 +604,7 @@ class Importer:
         self._inactive = {
             doc["_id"]: doc for doc in self.load("employees") if str(doc.get("estado") or "").upper() == "INACTIVO"}
         self.import_assignments()
+        self.import_profiles()
         self.import_leaves()       # antes de los egresos: a una ficha archivada no se le cargan novedades
         self.import_departures()
         return self.report()
