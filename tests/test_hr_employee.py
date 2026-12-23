@@ -2,6 +2,7 @@
 Tests del padrón: legajo y CUIL (unicidad por empresa, empleados sin legajo, reingresos, validación)
 y sectores adicionales.
 """
+from lxml import etree
 from psycopg2.errors import UniqueViolation
 
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -28,6 +29,23 @@ class TestHrEmployeeLegajo(TransactionCase):
 
     def _employee(self, name, company=None, **vals):
         return self.Employee.create({"name": name, "company_id": (company or self.company_a).id, **vals})
+
+    def test_nomina_muestra_la_lista_y_el_estado_de_la_ficha(self):
+        action = self.env.ref("hr.open_view_employee_list_my")
+        self.assertEqual(action.views[0][1], "list")
+        view = self.env.ref("hr.view_employee_tree")
+        arch = etree.fromstring(self.Employee.get_view(view_id=view.id, view_type="list")["arch"])
+        columns = arch.xpath("./field/@name")
+        ordered = [
+            "legajo", "name", "work_email", "company_id", "department_id", "job_id",
+            "identification_id", "cuil", "contract_date_start", "roster_status",
+        ]
+        self.assertEqual([name for name in dict.fromkeys(columns) if name in ordered], ordered)
+        self.assertTrue(arch.xpath("./button[@name='get_formview_action']"))
+        employee = self._employee("Persona de prueba", legajo=718)
+        self.assertEqual(employee.roster_status, "active")
+        employee.action_archive()
+        self.assertEqual(employee.roster_status, "inactive")
 
     def test_usuario_que_no_es_de_rrhh_lee_la_ficha_publica(self):
         """El legajo está en el perfil público: sin eso, recorrer empleados fallaba para quien no es de RR. HH."""

@@ -72,6 +72,17 @@ class HrEmployee(models.Model):
         groups="hr.group_hr_user",
         help="11 dígitos sin guiones. Único dentro de la empresa.",
     )
+    roster_status = fields.Selection(
+        [("active", "Activo"), ("inactive", "Inactivo")],
+        string="Estado", compute="_compute_roster_status", groups="hr.group_hr_user",
+    )
+
+    @api.depends("active")
+    def _compute_roster_status(self):
+        """Muestra en la nómina el estado de archivo de la ficha."""
+        for employee in self:
+            employee.roster_status = "active" if employee.active else "inactive"
+
     additional_department_ids = fields.Many2many(
         "hr.department",
         "hr_employee_additional_department_rel",

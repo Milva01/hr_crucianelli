@@ -46,7 +46,49 @@
         <field name="inherit_id" ref="hr.view_employee_tree"/>
         <field name="arch" type="xml">
             <field name="name" position="before">
-                <field name="legajo" optional="show"/>
+                <field name="legajo" string="Legajo" readonly="1"/>
+            </field>
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">name, id</attribute>
+            </xpath>
+            <field name="name" position="attributes">
+                <attribute name="string">Colaborador</attribute>
+            </field>
+            <field name="name" position="after">
+                <field name="work_email" position="move"/>
+                <xpath expr="//list/field[@name='company_id'][@optional]" position="move"/>
+                <field name="department_id" position="move"/>
+                <field name="job_id" position="move"/>
+                <field name="identification_id" string="DNI" groups="hr.group_hr_user" readonly="1" optional="show"/>
+                <field name="cuil" groups="hr.group_hr_user" readonly="1" optional="show"/>
+                <field name="contract_date_start" position="move"/>
+                <field name="roster_status" widget="badge" groups="hr.group_hr_user"
+                       decoration-success="roster_status == 'active'" decoration-muted="roster_status == 'inactive'"/>
+                <button name="get_formview_action" type="object" string="Legajo digital" icon="fa-folder-open-o"
+                        groups="hr.group_hr_user"/>
+            </field>
+            <field name="work_email" position="attributes">
+                <attribute name="string">Correo laboral</attribute>
+                <attribute name="optional">show</attribute>
+            </field>
+            <xpath expr="//list/field[@name='company_id'][@optional]" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <field name="department_id" position="attributes">
+                <attribute name="string">Sector</attribute>
+            </field>
+            <field name="job_id" position="attributes">
+                <attribute name="string">Puesto</attribute>
+            </field>
+            <field name="contract_date_start" position="attributes">
+                <attribute name="string">Fecha de ingreso</attribute>
+                <attribute name="optional">show</attribute>
+            </field>
+            <field name="work_phone" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="parent_id" position="attributes">
+                <attribute name="optional">hide</attribute>
             </field>
         </field>
     </record>
@@ -58,6 +100,7 @@
         <field name="arch" type="xml">
             <field name="name" position="after">
                 <field name="legajo"/>
+                <field name="identification_id" string="DNI" groups="hr.group_hr_user"/>
                 <field name="cuil" groups="hr.group_hr_user"/>
             </field>
             <filter name="inactive" position="before">
@@ -65,5 +108,13 @@
                         domain="[('scheduled_departure_date', '!=', False)]"/>
             </filter>
         </field>
+    </record>
+
+    <record id="hr.open_view_employee_list_my" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,form,activity,graph,pivot</field>
+        <field name="context">{'chat_icon': True}</field>
+    </record>
+    <record id="hr.act_hr_employee_tree_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="5"/>
     </record>
 </odoo>

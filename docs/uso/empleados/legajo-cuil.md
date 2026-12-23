@@ -30,3 +30,10 @@ de su empresa.
 
 En la lista de empleados, escribir el número de legajo en la barra de búsqueda. La lista muestra el legajo en
 una columna.
+
+## Consultar la nómina
+
+**Empleados** abre en la lista de colaboradores activos. Podés filtrar por empresa, sector o puesto y usar
+el filtro **Archivado** para consultar fichas inactivas. La lista muestra el legajo, colaborador, correo laboral,
+empresa, sector, puesto y estado. El acceso a DNI, CUIL y fecha de ingreso conserva los permisos de la ficha.
+Abrí **Legajo digital** para ver la ficha de la persona. Si un dato está vacío en la ficha, aparece vacío en la lista.
