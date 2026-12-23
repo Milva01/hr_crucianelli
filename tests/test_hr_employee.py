@@ -2,11 +2,14 @@
 Tests del padrón: legajo y CUIL (unicidad por empresa, empleados sin legajo, reingresos, validación)
 y sectores adicionales.
 """
+from datetime import timedelta
+
 from lxml import etree
 from psycopg2.errors import UniqueViolation
 
+from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tests import Form, TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from ..models.hr_employee import validate_cuit_cuil
@@ -41,11 +44,71 @@ class TestHrEmployeeLegajo(TransactionCase):
             "identification_id", "cuil", "contract_date_start", "roster_status",
         ]
         self.assertEqual([name for name in dict.fromkeys(columns) if name in ordered], ordered)
-        self.assertTrue(arch.xpath("./button[@name='get_formview_action']"))
+        for button in (
+            "get_formview_action", "action_edit_roster", "action_edit_roster_jobs", "action_register_roster_departure",
+        ):
+            self.assertTrue(arch.xpath("./button[@name=$name]", name=button))
         employee = self._employee("Persona de prueba", legajo=718)
         self.assertEqual(employee.roster_status, "active")
         employee.action_archive()
         self.assertEqual(employee.roster_status, "inactive")
+
+    def test_alta_edicion_y_asignacion_desde_la_nomina(self):
+        rrhh = new_test_user(self.env, login="rrhh_nomina", groups="hr.group_hr_manager")
+        employees = self.Employee.with_user(rrhh)
+        create_action = self.env.ref("hr_crucianelli.hr_employee_roster_create")
+        self.assertEqual(create_action.target, "new")
+        form = Form(employees, view=create_action.view_id.id)
+        form.name = "Persona ficticia de alta"
+        form.legajo = 724
+        employee = form.save()
+        edit_action = employee.action_edit_roster()
+        self.assertEqual(edit_action["target"], "new")
+        self.assertEqual(edit_action["res_id"], employee.id)
+        with Form(employee, view=edit_action["views"][0][0]) as form:
+            form.work_email = "nomina@example.invalid"
+        self.assertEqual(employee.work_email, "nomina@example.invalid")
+
+        department = self.env["hr.department"].create({"name": "Sector de prueba"})
+        job, secondary_job = self.env["hr.job"].create([
+            {"name": "Puesto de prueba", "department_id": department.id},
+            {"name": "Puesto secundario de prueba", "department_id": department.id},
+        ])
+        job_action = employee.action_edit_roster_jobs()
+        with Form(employee.with_context(**job_action["context"]), view=job_action["views"][0][0]) as form:
+            form.job_id = job
+            with form.job_assignment_ids.new() as assignment:
+                assignment.job_id = secondary_job
+        self.assertEqual(employee.job_id, job)
+        self.assertEqual(employee.secondary_job_ids, secondary_job)
+
+        departure_action = employee.action_register_roster_departure()
+        self.assertEqual(departure_action["context"]["default_employee_id"], employee.id)
+        self.assertTrue(employee.active)
+        self.assertFalse(employee.departure_ids)
+
+    def test_puesto_muestra_ocupantes_activos_y_vigentes(self):
+        department = self.env["hr.department"].create({"name": "Sector de prueba"})
+        job = self.env["hr.job"].create({"name": "Puesto de prueba", "department_id": department.id})
+        primary = self._employee("Titular de prueba", job_id=job.id)
+        secondary = self._employee("Asignación actual de prueba")
+        former = self._employee("Asignación anterior de prueba")
+        inactive = self._employee("Persona inactiva de prueba", job_id=job.id)
+        inactive.action_archive()
+        other_company = self._employee("Persona de otra empresa", company=self.company_b, job_id=job.id)
+        today = fields.Date.context_today(self.Employee)
+        self.env["hr.employee.job.assignment"].create([
+            {"employee_id": secondary.id, "job_id": job.id, "date_start": today, "date_end": today},
+            {
+                "employee_id": former.id, "job_id": job.id,
+                "date_start": today - timedelta(days=2), "date_end": today - timedelta(days=1),
+            },
+        ])
+        action = job.with_context(allowed_company_ids=[self.company_a.id]).action_open_roster_occupants()
+        actual = self.Employee.with_context(active_test=False).search([
+            *action["domain"], ("id", "in", (primary | secondary | former | inactive | other_company).ids),
+        ])
+        self.assertCountEqual(actual.ids, (primary | secondary).ids)
 
     def test_usuario_que_no_es_de_rrhh_lee_la_ficha_publica(self):
         """El legajo está en el perfil público: sin eso, recorrer empleados fallaba para quien no es de RR. HH."""
@@ -55,6 +118,8 @@ class TestHrEmployeeLegajo(TransactionCase):
         self.assertEqual([(e.name, e.legajo) for e in vistos.filtered("active")], [("Uno", 11), ("Dos", 12)])
         with self.assertRaises(AccessError):
             vistos.read(["cuil"])
+        with self.assertRaises(AccessError):
+            vistos[0].action_edit_roster()
 
     def test_legajo_repetido_misma_empresa(self):
         self._employee("Uno", legajo=100)

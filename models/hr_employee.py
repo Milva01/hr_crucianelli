@@ -175,6 +175,33 @@ class HrEmployee(models.Model):
         action["context"] = {"default_employee_id": self.id}
         return action
 
+    def action_edit_roster(self):
+        """Abre los datos de la nómina en un formulario corto."""
+        self.ensure_one()
+        self.check_access("write")
+        action = self.env["ir.actions.act_window"]._for_xml_id("hr_crucianelli.hr_employee_roster_create")
+        action.update(name=self.env._("Editar ficha"), res_id=self.id)
+        return action
+
+    def action_edit_roster_jobs(self):
+        """Abre las asignaciones de puesto de la persona."""
+        action = self.action_edit_roster()
+        action.update(name=self.env._("Puestos"), context={"roster_jobs_only": True})
+        return action
+
+    def action_register_roster_departure(self):
+        """Preselecciona la persona sin archivar la ficha al abrir el formulario."""
+        self.ensure_one()
+        self.check_access("write")
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Registrar baja"),
+            "res_model": "hr.employee.departure",
+            "views": [(self.env.ref("hr_crucianelli.hr_employee_departure_view_form").id, "form")],
+            "target": "new",
+            "context": {"default_employee_id": self.id},
+        }
+
     @api.constrains("additional_department_ids", "company_id")
     def _check_additional_departments_company(self):
         """Los sectores adicionales son del grupo (sin empresa) o de la empresa del empleado.
