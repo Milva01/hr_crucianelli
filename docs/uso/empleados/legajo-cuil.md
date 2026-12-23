@@ -33,8 +33,8 @@ una columna.
 
 ## Consultar la nómina
 
-**Empleados** abre en la lista de colaboradores activos. Podés filtrar por empresa, sector o puesto y usar
-el filtro **Archivado** para consultar fichas inactivas. La lista muestra el legajo, colaborador, correo laboral,
+En **Empleados**, usá **Nómina activa** para ver al personal activo y **Nómina inactiva** para consultar las fichas
+archivadas. En ambas listas podés filtrar por empresa, sector o puesto. La lista muestra el legajo, colaborador, correo laboral,
 empresa, sector, puesto y estado. El acceso a DNI, CUIL y fecha de ingreso conserva los permisos de la ficha.
 Abrí **Legajo digital** para ver la ficha de la persona. Si un dato está vacío en la ficha, aparece vacío en la lista.
 
@@ -43,7 +43,7 @@ Abrí **Legajo digital** para ver la ficha de la persona. Si un dato está vací
 - **Alta manual** abre un formulario para cargar los datos personales y laborales, con sus puestos.
 - **Editar**, en la fila de cada persona, abre el mismo formulario con sus datos. Para cargar información adicional, abrí **Legajo digital**.
 - **Puestos** permite corregir el puesto principal y cargar o cerrar asignaciones secundarias.
-- **Registrar baja** abre el egreso con la persona seleccionada. Completá la fecha y el motivo y guardá. Consultá el historial en **Empleados → Egresos**.
+- **Registrar baja** abre el egreso con la persona seleccionada. Completá la fecha y el motivo y guardá. Si la fecha es hoy o anterior, la ficha pasa a **Nómina inactiva**. Si es futura, la persona sigue activa hasta esa fecha. Consultá el historial en **Empleados → Egresos**.
 
 Para actualizar fichas en lote con el importador de Odoo, exportá primero con la opción **Quiero actualizar
 datos (exportación compatible con importación)**. Conservá la columna **ID externo** y usá **Probar** antes de importar.

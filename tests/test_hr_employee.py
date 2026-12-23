@@ -11,6 +11,7 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
+from odoo.tools.safe_eval import safe_eval
 
 from ..models.hr_employee import validate_cuit_cuil
 
@@ -86,6 +87,35 @@ class TestHrEmployeeLegajo(TransactionCase):
         self.assertEqual(departure_action["context"]["default_employee_id"], employee.id)
         self.assertTrue(employee.active)
         self.assertFalse(employee.departure_ids)
+
+    def test_baja_desde_la_fila_pasa_a_la_nomina_inactiva(self):
+        employee = self._employee("Persona de prueba para baja")
+        colleague = self._employee("Persona de prueba activa")
+        other_company = self._employee("Persona de otra empresa", company=self.company_b, active=False)
+        action = employee.action_register_roster_departure()
+        departure_model = self.env["hr.employee.departure"].with_context(**action["context"])
+        form = Form(departure_model, view=action["views"][0][0])
+        self.assertEqual(form.employee_id, employee)
+        form.date = fields.Date.context_today(employee)
+        form.reason_id = self.env.ref("hr.departure_resigned")
+        departure = form.save()
+        self.assertEqual(departure.state, "done")
+        self.assertFalse(employee.active)
+
+        active_action = self.env.ref("hr.open_view_employee_list_my")
+        inactive_action = self.env.ref("hr_crucianelli.hr_employee_inactive_roster_action")
+        self.assertEqual(inactive_action.views[0][1], "list")
+        menu = self.env.ref("hr_crucianelli.hr_employee_inactive_roster_menu")
+        self.assertEqual(menu.action, inactive_action)
+        company_context = {"allowed_company_ids": self.company_a.ids}
+        fixtures = ("id", "in", (employee | colleague | other_company).ids)
+        active = self.Employee.search([*safe_eval(active_action.domain, company_context), fixtures])
+        inactive = self.Employee.with_context(**safe_eval(inactive_action.context)).search([
+            *safe_eval(inactive_action.domain, company_context), fixtures,
+        ])
+        self.assertEqual(active, colleague)
+        self.assertEqual(inactive, employee)
+        self.assertEqual(inactive.action_edit_roster()["res_id"], employee.id)
 
     def test_puesto_muestra_ocupantes_activos_y_vigentes(self):
         department = self.env["hr.department"].create({"name": "Sector de prueba"})
