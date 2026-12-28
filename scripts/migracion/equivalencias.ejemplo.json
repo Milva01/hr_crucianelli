@@ -12,6 +12,7 @@
   "motivos_egreso": {"Renuncia Voluntaria": "Renuncia"},
   "vacaciones_años": [2025, 2026],
   "egresos_sin_empleado": "externo",
+  "empresa_externos": "Nombre de la empresa en Odoo",
   "fechas_con_barras": "preguntar",
   "correcciones": {
     "employees/<id del documento>": {"fechaIngreso": "2021-04-03"},
