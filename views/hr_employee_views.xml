@@ -61,6 +61,13 @@
             <field name="work_email" position="after">
                 <field name="entry_date" optional="hide" groups="hr.group_hr_user,!hr.group_hr_manager"/>
             </field>
+            <xpath expr="//list" position="inside">
+                <field name="active" column_invisible="1"/>
+                <field name="scheduled_departure_date" column_invisible="1" groups="hr.group_hr_user"/>
+                <button name="action_register_departure" type="object" string="Registrar baja"
+                        icon="fa-user-times" groups="hr.group_hr_user"
+                        invisible="not active or scheduled_departure_date"/>
+            </xpath>
         </field>
     </record>
 

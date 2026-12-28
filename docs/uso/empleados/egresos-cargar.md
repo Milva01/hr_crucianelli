@@ -3,6 +3,15 @@
 Cada baja queda registrada como un egreso, con el legajo, el sector y el puesto que la persona tenía. La carga
 RR. HH. Los egresos están en **Empleados ‣ Egresos**.
 
+## Cargar la baja desde la lista
+
+1. En **Empleados**, con la vista de lista, buscar a la persona y hacer clic en **Registrar baja**, al final de
+   la fila.
+2. Cargar la **Fecha de egreso** y el **Motivo**.
+3. Guardar.
+
+El botón no aparece si la persona ya tiene una baja programada.
+
 ## Cargar la baja desde la ficha
 
 1. Abrir la ficha de la persona y elegir **Acción ‣ Archivar**.
@@ -24,7 +33,7 @@ Una persona puede tener una sola baja programada a la vez.
 2. Elegir el **Empleado**, la **Fecha de egreso** y el **Motivo**.
 3. Guardar.
 
-Vale la misma regla: con fecha futura queda programada; con fecha de hoy o anterior se hace efectiva al guardar.
+Desde la lista o desde Egresos vale la misma regla: con fecha futura queda programada; con fecha de hoy o anterior se hace efectiva al guardar.
 
 ## Estados de un egreso
 

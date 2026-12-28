@@ -195,6 +195,20 @@ class HrEmployee(models.Model):
         action["context"] = {"default_employee_id": self.id}
         return action
 
+    def action_register_departure(self):
+        """Abre la carga de una baja con la persona ya elegida."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": "Registrar baja",
+            "res_model": "hr.employee.departure",
+            "view_mode": "form",
+            "view_id": self.env.ref("hr_crucianelli.hr_employee_departure_view_form").id,
+            "views": [(self.env.ref("hr_crucianelli.hr_employee_departure_view_form").id, "form")],
+            "target": "new",
+            "context": {"default_employee_id": self.id},
+        }
+
     @api.constrains("additional_department_ids", "company_id")
     def _check_additional_departments_company(self):
         """Los sectores adicionales son del grupo (sin empresa) o de la empresa del empleado.

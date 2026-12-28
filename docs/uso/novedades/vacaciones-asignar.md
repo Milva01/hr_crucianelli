@@ -20,11 +20,15 @@ Se calculan según la antigüedad al 31 de diciembre del año:
 
 ## Asignar a mano
 
-1. Entrar a **Novedades ‣ Vacaciones ‣ Asignar vacaciones LCT**.
+1. Entrar a **Novedades ‣ Vacaciones ‣ Saldos de vacaciones LCT** y hacer clic en **Asignar vacaciones de un
+   año**.
 2. Elegir el año.
 3. Hacer clic en **Asignar**.
 
 No duplica: quien ya tiene la asignación de ese año se saltea.
+
+Para corregir un saldo o cargar el que quedó de un año anterior, cambiar la columna **Corresponden** en la fila de
+la persona.
 
 :::{warning}
 Si se corrige la antigüedad después, las vacaciones ya asignadas no se recalculan solas. Hay que corregir la

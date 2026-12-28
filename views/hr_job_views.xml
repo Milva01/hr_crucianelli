@@ -16,6 +16,20 @@
         </field>
     </record>
 
+    <record id="hr_job_view_form" model="ir.ui.view">
+        <field name="name">hr.job.form.crucianelli</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_occupants" type="object" class="oe_stat_button" icon="fa-users"
+                        groups="hr.group_hr_user" invisible="not id">
+                    <field name="occupant_count" widget="statinfo" string="Personas asignadas"/>
+                </button>
+            </div>
+        </field>
+    </record>
+
     <record id="hr_job_action" model="ir.actions.act_window">
         <field name="name">Puestos</field>
         <field name="res_model">hr.job</field>

@@ -2,6 +2,7 @@
 Asistente estándar de bajas: toda baja deja su egreso, y con fecha futura queda programada.
 """
 from odoo import fields, models
+from odoo.exceptions import UserError
 from odoo.tools import html2plaintext
 
 
@@ -12,9 +13,19 @@ class HrDepartureWizard(models.TransientModel):
 
     def action_register_departure(self):
         """Con fecha futura no archiva: programa la baja. Con fecha de hoy o pasada, da la baja como
-        siempre y además deja el egreso efectivo."""
+        siempre y además deja el egreso efectivo.
+
+        El asistente estándar lee y cierra el contrato, que Odoo reserva al administrador de Empleados. RR. HH.
+        da bajas con el rol Oficial: se controla el permiso sobre la ficha y el resto corre con `sudo()`.
+
+        @throws UserError Se pide desactivar el usuario de un administrador del sistema sin serlo.
+        """
+        self.employee_ids.check_access("write")
+        if (self.remove_related_user and not self.env.user._is_system()
+                and any(user._is_system() for user in self.employee_ids.sudo().user_id)):
+            raise UserError("El usuario de esta persona es administrador del sistema: lo desactiva otro administrador.")
         if self.env.context.get("departure_registered"):
-            return super().action_register_departure()
+            return super(HrDepartureWizard, self.sudo()).action_register_departure()
         Departure = self.env["hr.employee.departure"]
         vals = {
             "date": self.departure_date,
@@ -42,7 +53,7 @@ class HrDepartureWizard(models.TransientModel):
                 },
             }
         employees = self.employee_ids
-        result = super().action_register_departure()
+        result = super(HrDepartureWizard, self.sudo()).action_register_departure()
         # Ya quedó dada de baja: el egreso se crea efectivo, sin volver a pasar por el asistente
         Departure.create(
             [dict(vals, employee_id=employee.id, state="done") for employee in employees])
