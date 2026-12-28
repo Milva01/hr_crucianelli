@@ -52,4 +52,5 @@ irregularidad, sector, persona y fecha, contando días o sumando minutos.
 - [Regularizar una ausencia](ausencias.md)
 - [Regularizar una llegada tarde o una salida](tardanzas.md)
 - [Corregir fichadas](fichadas.md)
+- [Registrar que alguien no fichó](no-ficho.md)
 :::

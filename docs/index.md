@@ -14,6 +14,9 @@ Los menús están escritos como se ven en pantalla, en castellano.
 | **Asistencias** | Fichadas del reloj y control de irregularidades | [Control de fichadas](uso/asistencias/control.md) |
 | **Novedades** | Novedades (enfermedad, licencias, faltas) y vacaciones, cada una en su menú | [Cargar una novedad](uso/novedades/cargar.md), [Cargar vacaciones](uso/novedades/vacaciones-cargar.md) |
 
+Las capacitaciones y la polivalencia están dentro de **Empleados**: [Programa anual](uso/capacitaciones/programa.md),
+[Equipos](uso/polivalencia/equipos.md) y [Matriz F09-07](uso/polivalencia/matriz.md).
+
 ## Cómo se conectan
 
 1. El **reloj** manda las fichadas a Asistencias.
@@ -29,6 +32,9 @@ Los menús están escritos como se ven en pantalla, en castellano.
 | Administrador | Todo, en todas las empresas, incluidos los sueldos y la configuración |
 | Gestión RR. HH. | Fichas con legajo, CUIL y fecha de ingreso, sin el sueldo; egresos, novedades y regularización de fichadas |
 | Gestión de novedades | Cargar novedades y vacaciones de su empresa |
+| Coordinador de Capacitación | Armar el programa anual, dictar los cursos y cargar los resultados |
+| Dirección | Aprobar el programa anual y los cursos que se agregan |
+| Responsable de equipo | Ver y calificar a los integrantes de su equipo |
 | Responsable de sector | Ver a la gente de sus sectores y su control de fichadas, sin datos privados. Editar los puestos secundarios de sus sectores |
 
 Cada usuario ve solo las empresas a las que tiene acceso. Arriba a la derecha se elige con qué empresas se
@@ -59,6 +65,7 @@ uso/asistencias/control
 uso/asistencias/ausencias
 uso/asistencias/tardanzas
 uso/asistencias/fichadas
+uso/asistencias/no-ficho
 ```
 
 ```{toctree}
@@ -70,6 +77,25 @@ uso/novedades/certificados
 uso/novedades/vacaciones-asignar
 uso/novedades/vacaciones-cargar
 uso/novedades/vacaciones-saldos
+uso/novedades/vacaciones-aviso
+uso/novedades/vacaciones-cronograma
+```
+
+```{toctree}
+:hidden:
+:caption: 'Uso: Capacitaciones'
+
+uso/capacitaciones/programa
+uso/capacitaciones/dictar
+uso/capacitaciones/eficacia
+```
+
+```{toctree}
+:hidden:
+:caption: 'Uso: Polivalencia'
+
+uso/polivalencia/equipos
+uso/polivalencia/matriz
 ```
 
 ```{toctree}
