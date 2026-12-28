@@ -24,6 +24,16 @@
             <field name="identification_id" position="after">
                 <field name="cuil"/>
             </field>
+            <!-- El Oficial no ve la pestaña del contrato, donde están el legajo y la fecha de ingreso. Va después de
+                 esa pestaña porque payroll_arg mueve el primer `legajo` de la vista. -->
+            <page name="payroll_information" position="after">
+                <page name="registration" string="Legajo" groups="hr.group_hr_user,!hr.group_hr_manager">
+                    <group>
+                        <field name="legajo"/>
+                        <field name="entry_date"/>
+                    </group>
+                </page>
+            </page>
             <page name="work_information" position="after">
                 <page name="job_assignments" string="Puestos secundarios" groups="hr.group_hr_user">
                     <field name="job_assignment_ids" context="{'default_employee_id': id}">
@@ -47,6 +57,9 @@
         <field name="arch" type="xml">
             <field name="name" position="before">
                 <field name="legajo" optional="show"/>
+            </field>
+            <field name="work_email" position="after">
+                <field name="entry_date" optional="hide" groups="hr.group_hr_user,!hr.group_hr_manager"/>
             </field>
         </field>
     </record>

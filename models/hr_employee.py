@@ -87,6 +87,15 @@ class HrEmployee(models.Model):
         tracking=True,
         help="Forma parte de la Dirección de la empresa.",
     )
+    entry_date = fields.Date(
+        string="Fecha de ingreso",
+        compute="_compute_entry_date",
+        inverse="_inverse_entry_date",
+        search="_search_entry_date",
+        compute_sudo=True,
+        groups="hr.group_hr_user",
+        help="Inicio del contrato. Es el mismo dato que ve el administrador de Empleados junto al sueldo.",
+    )
     job_assignment_ids = fields.One2many(
         "hr.employee.job.assignment",
         "employee_id",
@@ -141,6 +150,28 @@ class HrEmployee(models.Model):
         for employee in self:
             if employee.legajo < 0:
                 raise ValidationError(f"El legajo de '{employee.name}' no puede ser negativo.")
+
+    @api.depends("version_id.contract_date_start")
+    def _compute_entry_date(self):
+        """Fecha de inicio del contrato, legible para RR. HH. sin abrirle el resto del contrato.
+
+        Odoo reserva al administrador de Empleados todos los datos del contrato, sueldo incluido.
+        """
+        for employee in self:
+            employee.entry_date = employee.version_id.contract_date_start
+
+    def _inverse_entry_date(self):
+        """Guarda la fecha en el contrato. Corre con sudo: el permiso sobre la ficha ya se controló al escribir."""
+        for employee in self:
+            employee.sudo().contract_date_start = employee.entry_date
+
+    @api.model
+    def _search_entry_date(self, operator, value):
+        """Busca por la fecha de inicio del contrato.
+
+        @return Dominio por id, para que el campo reservado no se evalúe con los permisos del usuario.
+        """
+        return [("id", "in", self.sudo()._search([("contract_date_start", operator, value)]))]
 
     @api.depends("job_assignment_ids.date_start", "job_assignment_ids.date_end", "job_assignment_ids.job_id")
     @api.depends_context("date")

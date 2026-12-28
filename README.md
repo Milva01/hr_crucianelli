@@ -37,6 +37,19 @@ Cada rol llega con la fase que trae sus pantallas.
 | Analista de Nómina | Grupos de nómina de `payroll_arg` (implican *Empleados: Administrador*, decisión D14) | liquidación |
 | Coordinador de Capacitación | *eLearning: Oficial* y el grupo de `hr_course` | 4 |
 
+**Quién ve los sueldos.** RR. HH. trabaja con dos roles, y la diferencia es el contrato:
+
+| | Empleados: Oficial | Empleados: Administrador |
+|---|---|---|
+| Fichas: alta, edición, puestos y egresos | Sí | Sí |
+| Legajo y fecha de ingreso | Sí, en la pestaña *Legajo* | Sí, en la pestaña del contrato |
+| Sueldo y demás datos del contrato | **No** | Sí |
+| Configuración de Empleados | No | Sí |
+
+Odoo reserva al administrador la pestaña del contrato, donde están el legajo y la fecha de ingreso. Al Oficial se
+le muestran solo esos dos datos (`entry_date` lee y escribe el inicio del contrato). El rol Administrador va solo a quien puede ver
+sueldos.
+
 **Responsable de sector.** En la app, responsable y jefatura se comportaban igual: veían y editaban los
 datos de los sectores que RR. HH. les habilitaba. Acá:
 
