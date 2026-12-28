@@ -28,5 +28,7 @@ actualiza solo.
 **Novedades ‣ Vacaciones ‣ Vacaciones cargadas** muestra las vacaciones de todas las personas.
 
 :::{seealso}
-[Consultar los saldos de vacaciones](vacaciones-saldos.md)
+- [Consultar los saldos de vacaciones](vacaciones-saldos.md)
+- [Registrar el aviso](vacaciones-aviso.md)
+- [Ver el cronograma](vacaciones-cronograma.md)
 :::
