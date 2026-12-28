@@ -42,7 +42,7 @@ la mañana en Argentina). La base tiene unos 23.000 documentos, así que:
 
 - `esquema` directo contra Firestore lee todo: no correrlo más de una vez por día. Con los datos ya bajados,
   usar `esquema --desde <carpeta>`, que no lee de Firestore.
-- `datos` baja sólo las colecciones que usa el importador (unas 17.500 lecturas, 15.600 de ellas de polivalencia). `--colecciones a b` elige
+- `datos` baja sólo las colecciones que usa el importador (unas 18.000 lecturas, 15.600 de ellas de polivalencia). `--colecciones a b` elige
   otras y `--todas` baja todo.
 - `datos` guarda cada colección al terminarla y no vuelve a leer las que ya están en la carpeta
   (`--rehacer` las lee de nuevo).
@@ -95,6 +95,7 @@ saldos de vacaciones, novedades, egresos.
 | `motivos_egreso` | Motivo de la app → motivo de Odoo. El que no existe se crea |
 | `vacaciones_años` | Años de los que se generan las asignaciones LCT antes de cargar las vacaciones |
 | `egresos_sin_empleado` | `omitir` (por defecto); `externo`: ficha de externo (tipo Contratista, sin legajo, fuera de la dotación y la rotación) con su egreso; `crear`: ficha con su legajo, como empleado |
+| `empresa_externos` | Empresa de Odoo para las fichas de los externos cargados en las matrices de polivalencia, que en la app solo tienen nombre |
 | `fechas_con_barras` | `preguntar` (por defecto) o `dia_mes` para aceptar todas como día/mes |
 | `correcciones` | Por documento: campos que reemplazan a los de la app, u `"omitir"` |
 
@@ -136,4 +137,12 @@ Con el mismo módulo se carga la polivalencia F09-07:
 Bajar estas tres colecciones son unas 15.600 lecturas de Firestore: `datos` solo baja las que todavía no están en la
 carpeta.
 
-Usuarios, capacitaciones, equipos, evaluaciones, organigramas y adjuntos no se migran todavía.
+Y los **equipos** (vigentes, inactivos e integrados en otro):
+
+- Las participaciones (`equipo_miembros`) con sus fechas, de quienes siguen activos después de cargar los egresos.
+- Las cinco vistas de la matriz de Logística pasan a ser **partes** del equipo de Logística, cada una con su gente y
+  su categoría de funciones, desde la fecha en que se armó la vista.
+- Los externos que la app tenía solo con nombre quedan como fichas de contratista de `empresa_externos`, sin legajo.
+- Un responsable que no se encuentra se informa y el equipo se carga sin él.
+
+Usuarios, capacitaciones, evaluaciones, organigramas y adjuntos no se migran todavía.

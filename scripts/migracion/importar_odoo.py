@@ -20,6 +20,16 @@ from pathlib import Path
 MODULE = "__migracion_rrhh__"
 ROTATION = {"voluntaria": "voluntary", "involuntaria": "involuntary", "neutral": "neutral"}
 CANCELLED_STATES = {"ANULADO"}
+# Vistas de la matriz de Logística en la app: cada una tiene su gente y su categoría de funciones. En Odoo son partes
+# del equipo de Logística (`sectorMatrixConfig.ts` de la app).
+TEAM_PARTS = {
+    "matriz_logistica_recepcion_materiales": ("Recepción de Materiales", "RECEPCIÓN DE MATERIALES"),
+    "matriz_logistica_almacen": ("Almacén", "ALMACÉN"),
+    "matriz_logistica_abastecimiento": ("Abastecimiento", "ABASTECIMIENTO"),
+    "matriz_logistica_transporte": ("Transporte", "TRANSPORTE"),
+    "matriz_logistica_gestion_referentes_supervisores": (
+        "Gestión Referentes y Supervisores", "GESTIÓN REFERENTES Y SUPERVISORES"),
+}
 QUIET = {
     "tracking_disable": True, "mail_create_nosubscribe": True, "mail_create_nolog": True, "mail_notrack": True,
     "mail_activity_automation_skip": True, "leave_fast_create": True,
@@ -51,6 +61,7 @@ class Importer:
         self._loaded = {}
         self._inactive = {}
         self._portal_people = None
+        self._externals = {}      # id del externo en la matriz de la app → hr.employee
 
     # ------------------------------------------------------------------
     # Lectura
@@ -458,6 +469,7 @@ class Importer:
         for doc in self.load("historial_polivalencia"):
             history[str(doc.get("registroId") or "")].append(doc)
         self._rating_history = history
+        self.import_externals()    # antes de las calificaciones: algunas son de externos
         self.each("registros_polivalencia", self.load("registros_polivalencia"), self._rating)
 
     def _f0907_level(self, value):
@@ -492,7 +504,9 @@ class Importer:
 
     def _employee_by_legajo(self, raw):
         """Persona de una calificación: la app guarda solo el legajo, con la letra de la empresa (F, L) o sin
-        letra para la empresa que no tiene prefijo."""
+        letra para la empresa que no tiene prefijo. De un externo guarda su identificador en la matriz."""
+        if str(raw or "") in self._externals:
+            return self._externals[str(raw)]
         match = re.match(r"^([A-Za-z]*)\s*(\d+)$", str(raw or "").strip())
         if not match:
             raise Skip("el legajo no es un número (¿externo cargado por nombre?)")
@@ -554,6 +568,127 @@ class Importer:
             })
         self.remember("registros_polivalencia", doc["_id"], vigente)
         return "cargadas con historial" if len(steps) > 1 else "cargadas"
+
+    # ------------------------------------------------------------------
+    # Equipos (fase 5, con hr_crucianelli_skills)
+    # ------------------------------------------------------------------
+    def import_externals(self):
+        """Externos cargados en las matrices de la app, solo con su nombre: fichas de contratista, sin legajo."""
+        people = {}
+        for doc in self.load("matriz_polivalencia_configuraciones"):
+            for person in doc.get("externos") or []:
+                if isinstance(person, dict) and person.get("id"):
+                    people[str(person["id"])] = {
+                        "_id": str(person["id"]), "colaborador": person.get("nombre"), "sector": doc.get("sector")}
+        self.each("externos_matriz", people.values(), self._external)
+
+    def _external(self, doc):
+        employee = self.find("externos_matriz", doc["_id"])
+        result = "ya estaban"
+        if not employee:
+            name = self.config.get("empresa_externos")
+            company = self.env["res.company"].search([("name", "=", name)], limit=1) if name else None
+            if not company:
+                raise Skip("falta 'empresa_externos' en las equivalencias, o esa empresa no existe en Odoo")
+            if not str(doc.get("colaborador") or "").strip():
+                raise Skip("externo sin nombre")
+            employee = self.env["hr.employee"].with_company(company).create({
+                "name": str(doc["colaborador"]).strip(), "company_id": company.id, "employee_type": "contractor",
+                "department_id": self.department(doc.get("sector")).id,
+            })
+            self.remember("externos_matriz", doc["_id"], employee)
+            result = "creados"
+        self._externals[doc["_id"]] = employee
+        return result
+
+    def import_teams(self):
+        """Equipos vigentes, inactivos e integrados, con la participación de quienes siguen activos.
+
+        Va después de los egresos, que es cuando se sabe quién sigue activo."""
+        if "hr.polyvalence.team" not in self.env:
+            return
+        docs = self.load("equipos")
+        self.each("equipos", docs, self._team)
+        for doc in docs:
+            team, target = self.find("equipos", doc["_id"]), self.find("equipos", doc.get("integradoEnEquipoId"))
+            if not doc.get("integradoEnEquipoId") or not team or team.merged_into_id:
+                continue
+            if target and target != team:
+                team.merged_into_id = target
+            else:
+                self.issue("equipos", doc, "el equipo en el que está integrado no se cargó")
+        self.each("equipo_miembros", self.load("equipo_miembros"), self._team_member)
+        self.each("matriz_polivalencia_configuraciones", self.load("matriz_polivalencia_configuraciones"),
+                  self._team_part)
+
+    def _team(self, doc):
+        if self.find("equipos", doc["_id"]):
+            return "ya estaban"
+        name = str(doc.get("nombre") or "").strip()
+        if not name:
+            raise Skip("el equipo no tiene nombre")
+        department = self.department(doc.get("sector"))
+        if not department:
+            raise Skip("el equipo no tiene sector")
+        leader = self.env["hr.employee"]
+        if doc.get("responsableLegajo"):
+            try:
+                leader = self._employee_by_legajo(doc["responsableLegajo"])
+            except Skip as skip:
+                self.issue("equipos", doc, f"se carga sin responsable: {skip}")
+        active = doc.get("activo") is not False
+        team = self.env["hr.polyvalence.team"].create({
+            "name": name, "department_id": department.id, "leader_id": leader.id, "active": active})
+        self.remember("equipos", doc["_id"], team)
+        return "creados" if active else "creados inactivos"
+
+    def _team_member(self, doc):
+        if self.find("equipo_miembros", doc["_id"]):
+            return "ya estaban"
+        team = self.find("equipos", doc.get("equipoId"))
+        if not team:
+            raise Skip("su equipo no se cargó (ver equipos)")
+        employee = self._employee_by_legajo(doc.get("legajo"))
+        if not employee.active:
+            return "de personas egresadas (no se cargan)"
+        start = self.date(doc.get("fechaDesde"), "fecha desde", required=True)
+        end = self.date(doc.get("fechaHasta"), "fecha hasta")
+        if doc.get("activo") is False and not end:
+            raise Skip("participación inactiva sin fecha de fin")
+        self.remember("equipo_miembros", doc["_id"], self.env["hr.polyvalence.team.member"].create({
+            "team_id": team.id, "employee_id": employee.id, "date_start": start, "date_end": end,
+            "job_id": self.job(doc.get("puestoId")).id,
+        }))
+        return "cargados"
+
+    def _team_part(self, doc):
+        """Una vista de la matriz de Logística: una parte del equipo, con su gente.
+
+        Las demás vistas muestran la matriz entera del sector: su gente es la del equipo."""
+        if self.find("matriz_polivalencia_configuraciones", doc["_id"]):
+            return "ya estaban"
+        if str(doc.get("vistaId") or "") not in TEAM_PARTS:
+            return "vistas de todo el sector (la gente sale del equipo)"
+        name, category = TEAM_PARTS[doc["vistaId"]]
+        department = self.department(doc.get("sector"))
+        parent = self.find("equipos", doc.get("equipoId"))
+        if not parent:
+            self.issue("matriz_polivalencia_configuraciones", doc, "su equipo no se cargó: queda como equipo suelto")
+        start = self.date(doc.get("createdAt") or doc.get("updatedAt"), "fecha de la vista", required=True)
+        people = self.env["hr.employee"]
+        for legajo in dict.fromkeys(doc.get("legajos") or []):
+            try:
+                people |= self._employee_by_legajo(legajo)
+            except Skip as skip:
+                self.issue("matriz_polivalencia_configuraciones", {"_id": doc["_id"], "legajo": legajo},
+                           f"no se suma a su parte: {skip}")
+        team = self.env["hr.polyvalence.team"].create({
+            "name": name, "department_id": department.id, "parent_id": parent.id if parent else False,
+            "skill_category": category,
+            "member_ids": [(0, 0, {"employee_id": e.id, "date_start": start}) for e in people if e.active],
+        })
+        self.remember("matriz_polivalencia_configuraciones", doc["_id"], team)
+        return "partes de Logística creadas"
 
     def import_leaves(self):
         docs = self.load("novedades")
@@ -721,6 +856,7 @@ class Importer:
         self.import_polyvalence()
         self.import_leaves()       # antes de los egresos: a una ficha archivada no se le cargan novedades
         self.import_departures()
+        self.import_teams()        # después de los egresos: solo participa quien sigue activo
         return self.report()
 
     def report(self):
