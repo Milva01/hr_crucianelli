@@ -21,6 +21,7 @@ Los dos campos los carga RR. HH. y los lee la liquidación (`payroll_arg`), que 
 - **Puestos secundarios** (`hr.employee.job.assignment`): el principal es el puesto estándar; los
   secundarios tienen puesto, sector, desde y hasta. No se superponen para el mismo puesto. Menú
   *Empleados > Puestos secundarios* y pestaña en la ficha.
+- **Personas asignadas:** botón en la ficha del puesto, con quienes lo ocupan hoy como principal o secundario.
 
 ## Roles
 
@@ -72,7 +73,7 @@ Odoo archiva al empleado en el momento de registrar la baja. Acá cada baja es u
 - **Efectiva:** la baja ya se aplicó. Anularla reincorpora a la persona.
 - **Anulada.**
 
-Se carga desde la ficha (*Acción › Archivar*: con fecha futura queda programada) o desde *Empleados › Egresos*.
+Se carga desde la fila de la persona en la lista de Empleados (*Registrar baja*), desde la ficha (*Acción › Archivar*: con fecha futura queda programada) o desde *Empleados › Egresos*.
 Toda baja deja su egreso con el legajo, sector y puesto que la persona tenía.
 
 Cada **motivo de egreso** tiene su **tipo de rotación** (voluntaria, involuntaria o neutral), que se puede

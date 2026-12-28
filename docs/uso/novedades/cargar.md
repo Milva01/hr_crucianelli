@@ -35,7 +35,7 @@ RR. HH. puede crear tipos nuevos y cambiar estos. Ver
 3. Cargar las fechas (o las horas, si el tipo es por horas).
 4. Escribir la **Descripción**.
 5. Si el tipo pide certificado, adjuntarlo en **Adjuntar archivo**.
-6. Guardar.
+6. Guardar, o **Guardar y nuevo** para cargar la siguiente: el formulario vuelve vacío.
 
 La novedad queda aprobada al guardar: no hace falta que nadie la valide. Queda registrado quién la cargó
 y cuándo.

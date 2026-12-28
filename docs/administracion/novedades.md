@@ -11,7 +11,7 @@ RR. HH. puede ajustar los tipos de novedad y los feriados sin pedir un desarroll
 | Campo | Para qué sirve |
 |---|---|
 | Código | Identifica la novedad para la liquidación. No cambiarlo una vez en uso |
-| Validación de tiempo personal | Si queda aprobada al guardar o necesita que alguien la apruebe. Las novedades vienen sin validación; las vacaciones, con aprobación de RR. HH. |
+| Validación de tiempo personal | Si queda aprobada al guardar o necesita que alguien la apruebe. Las novedades y las vacaciones vienen sin validación; las vacaciones solo las puede cargar RR. HH. |
 | Tipo de duración | Días, horas o días corridos |
 | Justificante | Si pide certificado |
 | Plazo del certificado (h) | Horas para presentarlo. Pasado el plazo aparece el aviso |

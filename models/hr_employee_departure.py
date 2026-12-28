@@ -157,7 +157,9 @@ class HrEmployeeDeparture(models.Model):
         for departure in self:
             if departure.state == "done":
                 employee = departure.employee_id
-                version = employee.version_id
+                employee.check_access("write")
+                # El fin de contrato es del administrador de Empleados: el Oficial también reincorpora
+                version = employee.sudo().version_id
                 if version.contract_date_end == departure.date:
                     version.contract_date_end = False
                 if not employee.active:

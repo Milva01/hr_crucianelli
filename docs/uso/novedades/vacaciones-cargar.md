@@ -1,8 +1,7 @@
 # Cargar vacaciones
 
-Las vacaciones están en **Novedades ‣ Vacaciones**. Tienen tres particularidades: se cuentan en **días
-corridos**, necesitan una **asignación** anual, que es el saldo de cada persona, y pasan por la **aprobación**
-de RR. HH.
+Las vacaciones están en **Novedades ‣ Vacaciones**. Tienen dos particularidades: se cuentan en **días
+corridos** y necesitan una **asignación** anual, que es el saldo de cada persona. Las carga RR. HH.
 
 ## Antes de empezar
 
@@ -12,10 +11,11 @@ de RR. HH.
 ## Cargar las vacaciones
 
 1. Entrar a **Novedades ‣ Vacaciones ‣ Vacaciones cargadas** y hacer clic en **Nuevo**.
-2. Elegir el **Empleado** y el tipo *Vacaciones LCT*.
-3. Cargar las fechas y guardar.
+2. Elegir el **Colaborador**: se busca por nombre o legajo. El tipo ya viene elegido.
+3. Cargar las fechas y guardar, o **Guardar y nuevo** para seguir con otra persona.
 
-Las vacaciones quedan pendientes hasta que RR. HH. las apruebe.
+Las vacaciones quedan aprobadas al guardar. Si cambian las fechas, se corrigen en el mismo registro y el saldo se
+actualiza solo.
 
 ## Cómo se cuentan los días
 
