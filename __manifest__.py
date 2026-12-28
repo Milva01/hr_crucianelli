@@ -1,6 +1,6 @@
 {
     "name": "Gestión de Personas Crucianelli",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.4.0",
     "category": "Human Resources/Employees",
     "summary": "Padrón de personal del grupo: legajo y CUIL únicos por empresa",
     "author": "Franco Funes",

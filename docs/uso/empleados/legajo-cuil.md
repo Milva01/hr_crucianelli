@@ -1,4 +1,4 @@
-# Cargar el legajo y el CUIL
+# Cargar el legajo, el CUIL y la fecha de ingreso
 
 El legajo y el CUIL identifican a cada persona dentro de su empresa. Los carga RR. HH. una sola vez en la ficha;
 la liquidación los lee de ahí. Odoo ya trae nombre, foto, jefe, horario y contrato.
@@ -6,7 +6,8 @@ la liquidación los lee de ahí. Odoo ya trae nombre, foto, jefe, horario y cont
 ## Cargar los datos
 
 1. Entrar a **Empleados** y abrir la ficha de la persona.
-2. Completar **N° de Legajo**.
+2. Completar **N° de Legajo** y la fecha de ingreso. Gestión RR. HH. los tiene en la pestaña **Legajo**; el
+   administrador, en la pestaña del contrato, junto al sueldo.
 3. Completar **CUIL**.
 4. Guardar.
 

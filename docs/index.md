@@ -26,8 +26,8 @@ Los menús están escritos como se ven en pantalla, en castellano.
 
 | Rol | Qué puede hacer |
 |---|---|
-| Administrador | Todo, en todas las empresas, incluida la configuración |
-| Gestión RR. HH. | Fichas completas con legajo y CUIL, egresos, novedades y regularización de fichadas |
+| Administrador | Todo, en todas las empresas, incluidos los sueldos y la configuración |
+| Gestión RR. HH. | Fichas con legajo, CUIL y fecha de ingreso, sin el sueldo; egresos, novedades y regularización de fichadas |
 | Gestión de novedades | Cargar novedades y vacaciones de su empresa |
 | Responsable de sector | Ver a la gente de sus sectores y su control de fichadas, sin datos privados. Editar los puestos secundarios de sus sectores |
 
