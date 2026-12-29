@@ -10,11 +10,13 @@ RR. HH. Los egresos están en **Empleados ‣ Egresos**.
 2. Cargar la **Fecha de egreso** y el **Motivo**.
 3. Guardar.
 
+![Lista de empleados con Registrar baja en cada fila](../../_static/img/empleados-baja.png)
+
 El botón no aparece si la persona ya tiene una baja programada.
 
 ## Cargar la baja desde la ficha
 
-1. Abrir la ficha de la persona y elegir **Acción ‣ Archivar**.
+1. Abrir la ficha de la persona y elegir **Archivar** en el engranaje, al lado del nombre.
 2. Cargar la **Fecha de finalización del contrato** y el **Motivo de salida**.
 3. Confirmar.
 

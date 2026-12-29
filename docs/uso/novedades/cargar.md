@@ -31,9 +31,9 @@ RR. HH. puede crear tipos nuevos y cambiar estos. Ver
 ## Cargar una novedad
 
 1. Entrar a **Novedades ‣ Novedades** y hacer clic en **Nuevo**.
-2. Elegir el **Empleado** y el **Tipo de permiso**.
+2. Elegir el **Colaborador**, por nombre o legajo, y el **Tipo de novedad**.
 3. Cargar las fechas (o las horas, si el tipo es por horas).
-4. Escribir la **Descripción**.
+4. Escribir las **Observaciones**.
 5. Si el tipo pide certificado, adjuntarlo en **Adjuntar archivo**.
 6. Guardar, o **Guardar y nuevo** para cargar la siguiente: el formulario vuelve vacío.
 
@@ -50,5 +50,5 @@ Un tipo puede tener un tope de días por novedad. Si la novedad lo supera, Odoo 
 
 ## Cargar varias novedades a la vez
 
-Desde la lista de novedades, **Acción ‣ Importar registros** permite subir un Excel o CSV con varias novedades
+Desde la lista de novedades, el engranaje al lado del título tiene **Importar registros**: permite subir un Excel o CSV con varias novedades
 a la vez.

@@ -20,6 +20,8 @@ ficha. Así no se le generan ausencias ni irregularidades. Los horarios flexible
 | **Fichadas por resolver** | Fichadas que el sistema no pudo aplicar solo |
 | **Fichadas del reloj** | Todas las fichadas tal como llegaron |
 
+![Lista de días por regularizar](../../_static/img/por-regularizar.png)
+
 ## Qué irregularidades detecta
 
 | Irregularidad | Cuándo aparece |

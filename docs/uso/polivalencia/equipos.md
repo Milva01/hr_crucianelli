@@ -12,6 +12,10 @@ cualquier empresa, y también puede haber externos.
 Cuando alguien deja el equipo se le pone la fecha **hasta**, sin borrar el renglón: así queda el historial. Quien egresa
 de la empresa deja de contar solo.
 
+![Equipo con sus integrantes](../../_static/img/equipo.png)
+
+El botón **Matriz** abre la polivalencia del equipo.
+
 ## Unir o dividir equipos
 
 - **Integrado en:** el equipo con el que se unió. El original sigue existiendo.

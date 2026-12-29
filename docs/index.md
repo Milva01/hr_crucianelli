@@ -1,21 +1,26 @@
 # Gestión de Personas en Odoo
 
-Guía de uso para RR. HH. Explica cómo hacer cada tarea en Odoo, en el orden en que aparecen en el día a día.
+Guía de uso para RR. HH., Dirección y los responsables.
 
-:::{note}
-Los menús están escritos como se ven en pantalla, en castellano.
-:::
+- **¿Primera vez en Odoo?** Empezar por [Primeros pasos](primeros-pasos.md).
+- **¿Van a probarlo?** La lista está en [Qué probar](que-probar.md).
 
-## Qué hay en cada aplicación
+## ¿Qué necesito hacer?
 
-| Aplicación | Para qué se usa | Por dónde empezar |
-|---|---|---|
-| **Empleados** | Ficha de cada persona, sectores, puestos y egresos | [Legajo y CUIL](uso/empleados/legajo-cuil.md), [Registrar una baja](uso/empleados/egresos-cargar.md) |
-| **Asistencias** | Fichadas del reloj y control de irregularidades | [Control de fichadas](uso/asistencias/control.md) |
-| **Novedades** | Novedades (enfermedad, licencias, faltas) y vacaciones, cada una en su menú | [Cargar una novedad](uso/novedades/cargar.md), [Cargar vacaciones](uso/novedades/vacaciones-cargar.md) |
-
-Las capacitaciones y la polivalencia están dentro de **Empleados**: [Programa anual](uso/capacitaciones/programa.md),
-[Equipos](uso/polivalencia/equipos.md) y [Matriz F09-07](uso/polivalencia/matriz.md).
+| Quiero… | Ir a |
+|---|---|
+| Dar de alta a una persona o buscar su legajo | [Legajo, CUIL y fecha de ingreso](uso/empleados/legajo-cuil.md) |
+| Registrar una baja | [Registrar una baja](uso/empleados/egresos-cargar.md) |
+| Cargar una enfermedad, licencia o falta | [Cargar una novedad](uso/novedades/cargar.md) |
+| Cargar vacaciones | [Cargar vacaciones](uso/novedades/vacaciones-cargar.md) |
+| Saber cuántos días le quedan a alguien | [Saldos de vacaciones](uso/novedades/vacaciones-saldos.md) |
+| Ver quién está de vacaciones | [Cronograma de vacaciones](uso/novedades/vacaciones-cronograma.md) |
+| Registrar que se avisaron las vacaciones | [Aviso de vacaciones](uso/novedades/vacaciones-aviso.md) |
+| Resolver una ausencia o una llegada tarde | [Ausencias](uso/asistencias/ausencias.md) y [llegadas tarde](uso/asistencias/tardanzas.md) |
+| Corregir una fichada, o ver cuántas veces alguien no fichó | [Corregir](uso/asistencias/fichadas.md) y [no fichó](uso/asistencias/no-ficho.md) |
+| Armar el programa anual de cursos | [Programa anual](uso/capacitaciones/programa.md) |
+| Dictar un curso y medir si sirvió | [Dictar](uso/capacitaciones/dictar.md) y [eficacia](uso/capacitaciones/eficacia.md) |
+| Ver o cambiar la polivalencia | [Matriz F09-07](uso/polivalencia/matriz.md) y [equipos](uso/polivalencia/equipos.md) |
 
 ## Cómo se conectan
 
@@ -40,11 +45,13 @@ Las capacitaciones y la polivalencia están dentro de **Empleados**: [Programa a
 Cada usuario ve solo las empresas a las que tiene acceso. Arriba a la derecha se elige con qué empresas se
 trabaja en ese momento.
 
-## Búsquedas que sirven en todas las listas
+```{toctree}
+:hidden:
+:caption: Para empezar
 
-- En la barra de búsqueda se puede escribir el **número de legajo**.
-- **Filtros** acota la lista; **Agrupar por** la ordena por sector, estado, tipo o fecha.
-- Una búsqueda que se usa seguido se guarda con **Favoritos ‣ Guardar búsqueda actual**.
+primeros-pasos
+que-probar
+```
 
 ```{toctree}
 :hidden:

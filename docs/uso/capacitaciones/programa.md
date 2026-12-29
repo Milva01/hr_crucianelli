@@ -13,6 +13,8 @@ El programa reúne los cursos previstos para un año. Dirección lo aprueba ante
 2. Poner el año y agregar un renglón por curso, con su fecha programada.
 3. Hacer clic en **Pedir aprobación**. A Dirección le queda una actividad.
 
+![Programa en preparación con tres cursos y el botón Pedir aprobación](../../_static/img/programa.png)
+
 Dirección abre el programa y hace clic en **Aprobar programa**. Quedan aprobados todos los cursos, con quién y cuándo.
 
 ## Agregar un curso durante el año
