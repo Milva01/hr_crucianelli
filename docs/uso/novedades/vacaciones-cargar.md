@@ -14,6 +14,8 @@ corridos** y necesitan una **asignación** anual, que es el saldo de cada person
 2. Elegir el **Colaborador**: se busca por nombre o legajo. El tipo ya viene elegido.
 3. Cargar las fechas y guardar, o **Guardar y nuevo** para seguir con otra persona.
 
+![Vacaciones nuevas, con la persona buscada por legajo](../../_static/img/vacaciones-cargar.png)
+
 Las vacaciones quedan aprobadas al guardar. Si cambian las fechas, se corrigen en el mismo registro y el saldo se
 actualiza solo.
 

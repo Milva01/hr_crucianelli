@@ -22,6 +22,11 @@ Si **Hasta** queda vacío, el puesto sigue vigente sin fecha de fin.
 
 La lista abre con el filtro **Vigentes**. Se puede agrupar por **Sector** o por **Puesto**.
 
+## Ver quiénes ocupan un puesto
+
+Entrar a **Empleados ‣ Puestos**, abrir el puesto y hacer clic en **Personas asignadas**, arriba. Están quienes lo tienen
+como principal y como secundario vigente.
+
 :::{note}
 El mismo puesto no se puede cargar dos veces a la misma persona con fechas que se pisan.
 :::

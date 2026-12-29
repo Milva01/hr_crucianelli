@@ -5,9 +5,14 @@ qué día se avisó y Odoo calcula si fue en término. Odoo no le manda el aviso
 
 ## Avisar a varias personas
 
-1. Entrar a **Novedades ‣ Vacaciones ‣ Vacaciones cargadas**.
-2. Usar el filtro **Vacaciones sin aviso** y tildar las que se avisaron.
-3. Hacer clic en **Registrar aviso**, elegir el día y confirmar.
+1. Entrar a **Novedades ‣ Vacaciones ‣ Vacaciones cargadas**. El filtro **Vacaciones sin aviso** deja solo las que
+   faltan.
+2. Tildar las que se avisaron. Arriba aparece el botón **Registrar aviso**.
+3. Hacer clic en **Registrar aviso**, elegir el día y hacer clic en **Registrar**.
+
+![Dos vacaciones tildadas y el botón Registrar aviso](../../_static/img/vacaciones-aviso.png)
+
+Antes de registrar, Odoo dice cuántas quedan con menos de 45 días.
 
 ## Avisar a una sola
 

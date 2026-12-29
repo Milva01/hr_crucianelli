@@ -21,3 +21,6 @@ dl.py.method, dl.py.function { border-top: 1px solid var(--color-background-bord
 
 /* Los diagramas Mermaid se dibujan con colores claros: van sobre una tarjeta blanca también en modo oscuro */
 pre.mermaid, div.mermaid { background: #ffffff; border-radius: 6px; padding: 0.75rem; text-align: center; }
+
+/* Capturas de pantalla: con borde, para que no se confundan con la página */
+article img { border: 1px solid var(--color-background-border); border-radius: 6px; margin: 0.5rem 0; }
