@@ -25,6 +25,10 @@
                             <field name="headcount_start"/>
                             <field name="headcount_end"/>
                             <field name="headcount_average"/>
+                            <field name="headcount_decrease_rate" invisible="not headcount_start"/>
+                            <div class="text-muted" colspan="2" invisible="headcount_start">
+                                Sin dotación inicial para calcular la disminución.
+                            </div>
                         </group>
                         <group string="Egresos efectivos del período">
                             <field name="departures"/>
@@ -36,6 +40,10 @@
                     <p class="text-muted">
                         Rotación = egresos efectivos del período / dotación promedio × 100. La dotación
                         promedio es la del inicio más la del final, dividido dos.
+                    </p>
+                    <p class="text-muted">
+                        Disminución de dotación = ((dotación inicial − dotación final) ÷ dotación inicial) × 100.
+                        Un porcentaje negativo indica un aumento.
                     </p>
                 </sheet>
                 <footer>

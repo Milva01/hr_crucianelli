@@ -1,5 +1,5 @@
 """@file
-Indicador de rotación de un período.
+Indicadores de rotación y disminución de dotación de un período.
 
 Tasa = egresos efectivos del período / dotación promedio × 100, con dotación promedio = (dotación al
 inicio + dotación al final) / 2. Es la misma fórmula que usaba la app de Gestión de Personas, pero con la
@@ -13,7 +13,7 @@ from ..models.hr_employee import EXTERNAL_EMPLOYEE_TYPES
 
 
 class HrTurnoverReport(models.TransientModel):
-    """Rotación total, voluntaria e involuntaria de un período."""
+    """Rotación total, voluntaria e involuntaria y disminución de dotación de un período."""
 
     _name = "hr.turnover.report"
     _description = "Indicador de rotación"
@@ -28,6 +28,10 @@ class HrTurnoverReport(models.TransientModel):
     headcount_start = fields.Integer(string="Dotación al inicio", compute="_compute_turnover")
     headcount_end = fields.Integer(string="Dotación al final", compute="_compute_turnover")
     headcount_average = fields.Float(string="Dotación promedio", compute="_compute_turnover", digits=(16, 1))
+    headcount_decrease_rate = fields.Float(
+        string="Disminución de dotación (%)", compute="_compute_turnover", digits=(16, 1),
+        help="Un porcentaje negativo indica un aumento de dotación.",
+    )
     departures = fields.Integer(string="Egresos efectivos", compute="_compute_turnover")
     departures_voluntary = fields.Integer(string="Voluntarios", compute="_compute_turnover")
     departures_involuntary = fields.Integer(string="Involuntarios", compute="_compute_turnover")
@@ -82,7 +86,8 @@ class HrTurnoverReport(models.TransientModel):
         Departure = self.env["hr.employee.departure"].sudo()
         for report in self:
             values = dict.fromkeys((
-                "headcount_start", "headcount_end", "headcount_average", "departures", "departures_voluntary",
+                "headcount_start", "headcount_end", "headcount_average", "headcount_decrease_rate",
+                "departures", "departures_voluntary",
                 "departures_involuntary", "departures_neutral", "rate", "rate_voluntary", "rate_involuntary"), 0)
             if report.date_from and report.date_to and report.date_from <= report.date_to and report.company_ids:
                 by_type = dict(Departure._read_group(report._departure_domain(), ["rotation_type"], ["__count"]))
@@ -97,6 +102,8 @@ class HrTurnoverReport(models.TransientModel):
                     departures_involuntary=by_type.get("involuntary", 0),
                     departures_neutral=by_type.get("neutral", 0),
                 )
+                if start:
+                    values["headcount_decrease_rate"] = (start - end) / start * 100
                 if average:
                     values.update(
                         rate=total / average * 100,

@@ -1,4 +1,4 @@
-# Consultar el indicador de rotación
+# Consultar la rotación y la disminución de dotación
 
 El indicador de rotación compara los egresos de un período con la dotación promedio. Lo consulta RR. HH.
 
@@ -9,7 +9,16 @@ El indicador de rotación compara los egresos de un período con la dotación pr
 1. Entrar a **Empleados ‣ Reportes ‣ Indicador de rotación**.
 2. En **Período y alcance**, elegir **Desde**, **Hasta**, las **Empresas** y, si hace falta, un **Sector**. Un
    sector incluye sus subsectores.
-3. Leer el resultado en **Rotación**, **Dotación** y **Egresos efectivos del período**.
+3. Leer las tasas en **Rotación**, la **Disminución de dotación (%)** en **Dotación** y el detalle en
+   **Egresos efectivos del período**.
+
+## Disminución de dotación
+
+> Disminución de dotación = ((dotación inicial − dotación final) ÷ dotación inicial) × 100
+
+La dotación inicial es la del cierre del día anterior al período. La dotación final es la del último día
+del período. Si la dotación baja de 100 a 90 personas, la disminución es del 10 %. Un resultado negativo
+indica un aumento. Cuando la dotación inicial es cero, el informe indica que no hay base para el cálculo.
 4. Hacer clic en **Ver los egresos** para abrir las bajas que se contaron.
 
 ## Cómo se calcula
